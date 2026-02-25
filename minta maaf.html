@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kamu Sayang Ku Anastasia Shafaa Nurrayya ❤️</title>
+    <style>
+        body {
+            background-color: #fff0f3;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            overflow-x: hidden;
+            color: #ff4d6d;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid #ffb3c1;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+
+        h1 { font-size: 1.8rem; margin: 10px 0; }
+        p { font-size: 1rem; color: #590d22; line-height: 1.5; }
+
+        .btn {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn:hover { background-color: #c9184a; transform: scale(1.05); }
+
+        /* Hidden Letter Style */
+        #secretLetter {
+            display: none; 
+            background: #fff;
+            padding: 20px;
+            border: 2px dashed #ff4d6d;
+            border-radius: 15px;
+            margin-top: 20px;
+            text-align: left;
+            font-style: italic;
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: fixed;
+            top: -10%;
+            font-size: 20px;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <img src="https://i.ibb.co.com/zHFhL3VZ/image.jpg" loading="eager" alt="About You">
+        
+        <div id="contentSection">
+            <h1>Maafin aku ya be? 🥺</h1>
+            <p>Aku bener-bener minta maaf kalau udah bikin kamu kesel dan sedih hari ini. Aku sayang banget sama kamu be 😘🫶.</p>
+            <button class="btn" onclick="revealLetter()">Klik kalau dimaafin ❤️</button>
+        </div>
+
+        <div id="secretLetter">
+            <p><strong>Pesan Rahasia:</strong></p>
+            <p>"Makasiiii be udah mau maafin aku. Kamu itu hal terbaik yang pernah ada di hidupku. Janji deh, entar kita cari es krim atau seblak bareng ya? Aku yang beliin kita mam berduaaaa. I love you to the moon and back! 🌙✨"</p>
+            <div style="text-align: center;">
+                <button class="btn" onclick="sendWA()" style="background:#25d366">Kirim Balasan ke WA</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function revealLetter() {
+            // Sembunyikan bagian atas, munculkan surat
+            document.getElementById("contentSection").style.display = "none";
+            document.getElementById("secretLetter").style.display = "block";
+            
+            // Tambah efek hati instan saat diklik
+            for(let i=0; i<20; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+
+        function sendWA() {
+            const pesan = "Iya sayang, udah aku maafin kok! Jadi ya beli es krimnya? 😍";
+            window.location.href = "https://wa.me/6281290157753?text=" + encodeURI(pesan); 
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+
+        // Efek hati melayang terus menerus
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
